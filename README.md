@@ -6,8 +6,6 @@ The goal is not to clone CPU-Z or ship another heavy OEM utility. Windows Setup 
 
 Developer: **Daniil Kuznietsov**
 
-**Developer**: Daniil Kuznietsov
-
 ## Screenshots
 
 > Screenshots will be added after the first tagged release.
