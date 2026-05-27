@@ -1,0 +1,14 @@
+node_modules/
+.tools/
+dist/
+dist-electron/
+release/
+.vite/
+.cache/
+*.log
+npm-debug.log*
+coverage/
+*.local
+.env
+.env.*
+!.env.example
