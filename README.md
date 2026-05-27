@@ -8,11 +8,11 @@ Developer: **Daniil Kuznietsov**
 
 ## Screenshots
 
-> Screenshots will be added after the first tagged release.
+<img width="1160" height="1024" alt="dashboard" src="https://github.com/user-attachments/assets/bd298ffe-8355-4641-8c3d-7b793de9a40c" />
 
-| Dashboard | Status checks | Setup checklist |
-| --- | --- | --- |
-| `docs/screenshots/dashboard.png` | `docs/screenshots/status.png` | `docs/screenshots/checklist.png` |
+<img width="1125" height="971" alt="status" src="https://github.com/user-attachments/assets/e966d566-6ed7-460d-b78d-1fe64ca89725" />
+
+<img width="1919" height="987" alt="checklist" src="https://github.com/user-attachments/assets/70d8f76e-bd73-44f4-b92b-1afdb70a40f6" />
 
 ## Features
 
