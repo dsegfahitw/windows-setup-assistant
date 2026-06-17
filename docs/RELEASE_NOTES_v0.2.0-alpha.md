@@ -25,9 +25,9 @@
 
 ## Current Baseline
 
-- Startup marker: 882 ms.
+- Startup marker: 902 ms.
 - Approximate working set: 8 MB.
-- Installer size: 103,981,251 bytes.
+- Installer size: 103,981,214 bytes.
 
 ## Known Limitations
 
@@ -48,7 +48,7 @@ Windows Setup Assistant Setup 0.2.0.exe
 Checksum:
 
 ```text
-SHA256: 1C53E8D5CED3774FAFFBEB20F8F3B2ED79832658F85562192D54EF623AA59C64
+SHA256: FCC9E3333D82065D3D2E4DEC88A16A0CFBA5BFB7268286EA931AC51C3C6B3806
 ```
 
 ## Alpha Disclaimer

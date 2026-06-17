@@ -36,9 +36,9 @@ These thresholds should be tightened after collecting stable data on target Wind
 
 Measured on 2026-06-17 after the `v0.2.0-alpha` security dependency migration:
 
-- Startup to dashboard-ready marker: 882 ms.
+- Startup to dashboard-ready marker: 902 ms.
 - Approximate Electron process working set: 8 MB.
-- NSIS installer size: 103,981,251 bytes.
+- NSIS installer size: 103,981,214 bytes.
 - Renderer bundle: 358.39 kB raw, 113.97 kB gzip.
 
 The dependency migration kept the renderer bundle slightly smaller than the previous Vite 6 baseline while preserving the same smoke-test coverage.
