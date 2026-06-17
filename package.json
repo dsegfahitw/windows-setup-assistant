@@ -1,6 +1,6 @@
 {
   "name": "windows-setup-assistant",
-  "version": "0.1.0",
+  "version": "0.2.0-alpha",
   "description": "A lightweight modern Windows companion app for post-install setup, system health, and quick actions.",
   "main": "dist-electron/electron/main/index.js",
   "author": "Daniil Kuznietsov",
@@ -26,6 +26,7 @@
     "build:electron": "tsc -p tsconfig.electron.json && node scripts/copy-preload.cjs",
     "build": "npm run typecheck && vite build && npm run build:electron",
     "package": "npm run build && cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --win nsis",
+    "checksum:installer": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/checksum-installer.ps1",
     "health-check": "npm run lint && npm run format:check && npm run typecheck && npm run test:unit && npm run test:integration && npm run test:regression && npm run build"
   },
   "dependencies": {
@@ -100,6 +101,7 @@
     },
     "nsis": {
       "oneClick": false,
+      "artifactName": "${productName} Setup 0.2.0.${ext}",
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,

@@ -27,7 +27,7 @@ Windows Setup Assistant is a local desktop utility. It reads system information 
 
 ## Dependency Security Baseline
 
-Security dependency migration completed on 2026-06-17 using Node.js 22:
+Security dependency migration for `v0.2.0-alpha` completed on 2026-06-17 using Node.js 22:
 
 - `concurrently`: `10.0.3`
 - `vite`: `8.0.16`
@@ -47,5 +47,6 @@ Current result: `found 0 vulnerabilities`.
 ## Remaining Security Work
 
 - Add code signing before public distribution.
+- Complete manual installer GUI install/uninstall QA before wider public distribution.
 - Add dependency review in GitHub Actions if the repository becomes public.
 - Consider stricter Content Security Policy once renderer asset loading is finalized.

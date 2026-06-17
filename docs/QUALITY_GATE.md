@@ -16,6 +16,18 @@ npm run build
 
 `npm run health-check` runs the default local gate in one command.
 
+Release candidates such as `v0.2.0-alpha` also require:
+
+```powershell
+npm run test:e2e
+npm run test:performance
+npm run package
+npm audit --audit-level=high
+npm run checksum:installer
+```
+
+Manual installer GUI install/uninstall QA must be completed before wider public distribution.
+
 ## Pull Request Requirements
 
 - CI must pass on Windows.

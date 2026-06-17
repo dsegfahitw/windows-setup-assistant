@@ -31,3 +31,4 @@ Windows Setup Assistant is split into Electron system access, typed preload IPC,
 - Runtime preload is duplicated as checked-in CommonJS for packaged compatibility. Tests protect it, but a future build step could generate it from the typed preload source.
 - Some Windows diagnostics are best-effort because non-admin machines restrict access to update and Defender details.
 - Playwright Electron tests are smoke tests; deeper UI automation should be added only when the workflows stabilize.
+- Code signing and manual installer GUI validation remain required before wider public distribution of `v0.2.0-alpha`.
