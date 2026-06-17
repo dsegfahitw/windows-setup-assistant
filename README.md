@@ -13,6 +13,13 @@ Current version: `v0.2.0-alpha`.
 This is the second alpha release. It includes production hardening, security dependency upgrades, automated QA improvements, release documentation, and packaging validation. Automated validation currently passes, but manual installer GUI install/uninstall testing must still be completed before wider public distribution.
 
 Release artifacts are available from [GitHub Releases](https://github.com/dsegfahitw/windows-setup-assistant/releases/tag/v0.2.0-alpha).
+## Screenshots
+
+<img width="1160" height="1024" alt="dashboard" src="https://github.com/user-attachments/assets/bd298ffe-8355-4641-8c3d-7b793de9a40c" />
+
+<img width="1125" height="971" alt="status" src="https://github.com/user-attachments/assets/e966d566-6ed7-460d-b78d-1fe64ca89725" />
+
+<img width="1919" height="987" alt="checklist" src="https://github.com/user-attachments/assets/70d8f76e-bd73-44f4-b92b-1afdb70a40f6" />
 
 ## Features
 
