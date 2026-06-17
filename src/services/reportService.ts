@@ -1,5 +1,5 @@
-import type { HardwareSnapshot, SystemReportPayload, WindowsStatusSnapshot } from "../types/system.js";
 import { formatBytes, formatPercent, formatTemperature, formatUptime, titleCaseStatus } from "../utils/format.js";
+import type { HardwareSnapshot, SystemReportPayload, WindowsStatusSnapshot } from "../types/system.js";
 
 function unavailableHardware(): HardwareSnapshot {
   return {
@@ -12,18 +12,18 @@ function unavailableHardware(): HardwareSnapshot {
     bios: { vendor: "Unavailable", version: "Unavailable" },
     os: { distro: "Unavailable", release: "Unavailable", arch: "Unavailable" },
     uptimeSeconds: 0,
-    battery: null
+    battery: null,
   };
 }
 
 function unavailableWindows(): WindowsStatusSnapshot {
   return {
     generatedAt: new Date().toISOString(),
-    checks: []
+    checks: [],
   };
 }
 
-function selectedGpuName(hardware: ReturnType<typeof unavailableHardware> | NonNullable<SystemReportPayload["hardware"]>) {
+function selectedGpuName(hardware: HardwareSnapshot) {
   const selectedId = hardware.gpu?.selectedId ?? hardware.gpu?.all?.[0]?.id;
   return hardware.gpu?.all?.find((gpu) => gpu.id === selectedId) ?? hardware.gpu?.all?.[0] ?? null;
 }
@@ -55,7 +55,10 @@ export function buildTextReport(payload: SystemReportPayload): string {
   const windows = payload.windows ?? unavailableWindows();
   const reportTime = new Date();
   const storageLines = hardware.storage
-    .map((drive) => `- ${drive.mount} ${drive.name}: ${formatBytes(drive.freeBytes)} free of ${formatBytes(drive.totalBytes)}`)
+    .map(
+      (drive) =>
+        `- ${drive.mount} ${drive.name}: ${formatBytes(drive.freeBytes)} free of ${formatBytes(drive.totalBytes)}`,
+    )
     .join("\n");
   const checkLines = windows.checks
     .map((check) => `- ${check.label}: ${titleCaseStatus(check.status)} - ${check.detail}`)
@@ -64,18 +67,28 @@ export function buildTextReport(payload: SystemReportPayload): string {
   const gpu = selectedGpuName(hardware);
   const cpuLines = [
     `CPU: ${hardware.cpu.name}`,
-    optionalLine("Cores", hardware.cpu.cores && hardware.cpu.threads ? `${hardware.cpu.cores} / Threads: ${hardware.cpu.threads}` : null),
+    optionalLine(
+      "Cores",
+      hardware.cpu.cores && hardware.cpu.threads ? `${hardware.cpu.cores} / Threads: ${hardware.cpu.threads}` : null,
+    ),
     optionalLine("Architecture", hardware.cpu.architecture),
     optionalLine("Socket", hardware.cpu.socket),
     optionalLine("Base Clock", mhz(hardware.cpu.baseClockMHz)),
     optionalLine("Boost Clock", mhz(hardware.cpu.boostClockMHz)),
     optionalLine("Current Clock", mhz(hardware.cpu.currentFrequencyMHz)),
-    optionalLine("Virtualization", typeof hardware.cpu.virtualization === "boolean" ? (hardware.cpu.virtualization ? "Supported" : "Unavailable") : null),
+    optionalLine(
+      "Virtualization",
+      typeof hardware.cpu.virtualization === "boolean"
+        ? hardware.cpu.virtualization
+          ? "Supported"
+          : "Unavailable"
+        : null,
+    ),
     optionalLine("L1 Cache", hardware.cpu.cache?.l1Bytes ? formatBytes(hardware.cpu.cache.l1Bytes) : null),
     optionalLine("L2 Cache", hardware.cpu.cache?.l2Bytes ? formatBytes(hardware.cpu.cache.l2Bytes) : null),
     optionalLine("L3 Cache", hardware.cpu.cache?.l3Bytes ? formatBytes(hardware.cpu.cache.l3Bytes) : null),
     optionalLine("Usage", formatPercent(hardware.cpu.usagePercent)),
-    optionalLine("Temperature", formatTemperature(hardware.cpu.temperatureCelsius))
+    optionalLine("Temperature", formatTemperature(hardware.cpu.temperatureCelsius)),
   ].filter(Boolean);
   const gpuLines = gpu
     ? [
@@ -86,7 +99,7 @@ export function buildTextReport(payload: SystemReportPayload): string {
         optionalLine("Core Clock", mhz(gpu.coreClockMHz ?? gpu.clockSpeedMHz)),
         optionalLine("Memory Clock", mhz(gpu.memoryClockMHz)),
         optionalLine("Driver", gpu.driverVersion),
-        optionalLine("PCIe / Bus", gpu.pcieGeneration)
+        optionalLine("PCIe / Bus", gpu.pcieGeneration),
       ].filter(Boolean)
     : ["GPU: Not detected"];
 
@@ -106,7 +119,9 @@ export function buildTextReport(payload: SystemReportPayload): string {
     `BIOS: ${hardware.bios.vendor} ${hardware.bios.version}`,
     `OS: ${hardware.os.distro} ${hardware.os.release} (${hardware.os.arch})`,
     `Uptime: ${formatUptime(hardware.uptimeSeconds)}`,
-    hardware.battery?.hasBattery ? `Battery Health: ${formatPercent(hardware.battery.healthPercent)} ${hardware.battery.isCharging ? "(Charging)" : "(Discharging)"}` : "Battery: Not available (Desktop system)",
+    hardware.battery?.hasBattery
+      ? `Battery Health: ${formatPercent(hardware.battery.healthPercent)} ${hardware.battery.isCharging ? "(Charging)" : "(Discharging)"}`
+      : "Battery: Not available (Desktop system)",
     "",
     "STORAGE",
     "-------",
@@ -117,7 +132,7 @@ export function buildTextReport(payload: SystemReportPayload): string {
     checkLines || "- No status checks available",
     "",
     "---",
-    `Report exported by Windows Setup Assistant`
+    `Report exported by Windows Setup Assistant`,
   ].join("\n");
 }
 
@@ -131,12 +146,12 @@ export function buildJsonReport(payload: SystemReportPayload): string {
       reportMetadata: {
         generatedAt: new Date().toISOString(),
         applicationVersion: "0.1.0",
-        platform: "Windows"
+        platform: "Windows",
       },
       hardware,
-      windows
+      windows,
     },
     null,
-    2
+    2,
   );
 }

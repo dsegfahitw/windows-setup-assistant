@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Cpu, MonitorCog } from "lucide-react";
-import type { CpuInfo, GpuList } from "@/types/system";
+import { useState } from "react";
 import { formatBytes } from "@/utils/format";
+import type { CpuInfo, GpuList } from "@/types/system";
 
 interface HardwareDetailsProps {
   cpu: CpuInfo;
@@ -70,7 +70,12 @@ export function HardwareDetails({ cpu, gpuList, selectedGpuId }: HardwareDetails
               <DetailRow label="Boost Clock" value={formatMHz(cpu.boostClockMHz)} />
               <DetailRow label="Current Clock" value={formatMHz(cpu.currentFrequencyMHz)} />
               <DetailRow label="TDP" value={cpu.tdpWatts ? `${cpu.tdpWatts} W` : null} />
-              <DetailRow label="Virtualization" value={typeof cpu.virtualization === "boolean" ? (cpu.virtualization ? "Supported" : "Unavailable") : null} />
+              <DetailRow
+                label="Virtualization"
+                value={
+                  typeof cpu.virtualization === "boolean" ? (cpu.virtualization ? "Supported" : "Unavailable") : null
+                }
+              />
               <DetailRow label="L1 Cache" value={cpu.cache?.l1Bytes ? formatBytes(cpu.cache.l1Bytes) : null} />
               <DetailRow label="L2 Cache" value={cpu.cache?.l2Bytes ? formatBytes(cpu.cache.l2Bytes) : null} />
               <DetailRow label="L3 Cache" value={cpu.cache?.l3Bytes ? formatBytes(cpu.cache.l3Bytes) : null} />
@@ -108,15 +113,42 @@ export function HardwareDetails({ cpu, gpuList, selectedGpuId }: HardwareDetails
                 <DetailRow label="Model" value={selectedGpu.name} />
                 <DetailRow label="Vendor" value={selectedGpu.vendor} />
                 <DetailRow label="VRAM" value={selectedGpu.vramBytes ? formatBytes(selectedGpu.vramBytes) : null} />
-                <DetailRow label="VRAM Used" value={selectedGpu.vramUsedBytes ? formatBytes(selectedGpu.vramUsedBytes) : null} />
+                <DetailRow
+                  label="VRAM Used"
+                  value={selectedGpu.vramUsedBytes ? formatBytes(selectedGpu.vramUsedBytes) : null}
+                />
                 <DetailRow label="Memory Type" value={selectedGpu.memoryType} />
-                <DetailRow label="Bus Width" value={selectedGpu.busWidthBits ? `${selectedGpu.busWidthBits}-bit` : null} />
-                <DetailRow label="Core Clock" value={formatMHz(selectedGpu.coreClockMHz ?? selectedGpu.clockSpeedMHz)} />
+                <DetailRow
+                  label="Bus Width"
+                  value={selectedGpu.busWidthBits ? `${selectedGpu.busWidthBits}-bit` : null}
+                />
+                <DetailRow
+                  label="Core Clock"
+                  value={formatMHz(selectedGpu.coreClockMHz ?? selectedGpu.clockSpeedMHz)}
+                />
                 <DetailRow label="Memory Clock" value={formatMHz(selectedGpu.memoryClockMHz)} />
                 <DetailRow label="Driver Version" value={selectedGpu.driverVersion} />
                 <DetailRow label="DirectX" value={selectedGpu.directXVersion} />
-                <DetailRow label="CUDA" value={typeof selectedGpu.cudaSupport === "boolean" ? (selectedGpu.cudaSupport ? "Supported" : "Unavailable") : null} />
-                <DetailRow label="OpenCL" value={typeof selectedGpu.openClSupport === "boolean" ? (selectedGpu.openClSupport ? "Supported" : "Unavailable") : null} />
+                <DetailRow
+                  label="CUDA"
+                  value={
+                    typeof selectedGpu.cudaSupport === "boolean"
+                      ? selectedGpu.cudaSupport
+                        ? "Supported"
+                        : "Unavailable"
+                      : null
+                  }
+                />
+                <DetailRow
+                  label="OpenCL"
+                  value={
+                    typeof selectedGpu.openClSupport === "boolean"
+                      ? selectedGpu.openClSupport
+                        ? "Supported"
+                        : "Unavailable"
+                      : null
+                  }
+                />
                 <DetailRow label="PCIe / Bus" value={selectedGpu.pcieGeneration} />
               </motion.div>
             )}

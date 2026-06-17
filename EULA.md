@@ -13,10 +13,12 @@ By installing, copying, or otherwise using the Software, you agree to be bound b
 ## 2. Description of Rights and Limitations
 
 The Software is licensed, not sold. This EULA grants you a limited, non-exclusive, non-transferable license to:
+
 - Install and use the Software on your personal computer(s) for personal or internal business purposes
 - Make one (1) backup copy of the Software for archival purposes only
 
 You may not:
+
 - Reverse engineer, decompile, disassemble, or attempt to derive the source code of the Software (except as permitted by law)
 - Rent, lease, or lend the Software
 - Transfer your rights under this EULA to any other person or entity
@@ -28,6 +30,7 @@ You may not:
 The Software is provided "AS IS" without warranty of any kind, either expressed or implied. This includes but is not limited to the implied warranties of merchantability and fitness for a particular purpose.
 
 The Developer does not warrant that:
+
 - The Software will meet your requirements
 - The Software will operate uninterrupted or error-free
 - Any defects in the Software will be corrected

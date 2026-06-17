@@ -11,7 +11,9 @@ export interface SystemState {
   refresh: () => Promise<void>;
 }
 
-export function createSystemStore(api: Pick<AssistantApi, "getHardwareSnapshot" | "getWindowsStatus" | "getSetupChecklist">) {
+export function createSystemStore(
+  api: Pick<AssistantApi, "getHardwareSnapshot" | "getWindowsStatus" | "getSetupChecklist">,
+) {
   return createStore<SystemState>((set) => ({
     hardware: null,
     windowsStatus: null,
@@ -24,7 +26,7 @@ export function createSystemStore(api: Pick<AssistantApi, "getHardwareSnapshot" 
       const [hardwareResult, windowsStatusResult, checklistResult] = await Promise.allSettled([
         api.getHardwareSnapshot(),
         api.getWindowsStatus(),
-        api.getSetupChecklist()
+        api.getSetupChecklist(),
       ]);
       const errors = [hardwareResult, windowsStatusResult, checklistResult]
         .filter((result): result is PromiseRejectedResult => result.status === "rejected")
@@ -35,8 +37,8 @@ export function createSystemStore(api: Pick<AssistantApi, "getHardwareSnapshot" 
         windowsStatus: windowsStatusResult.status === "fulfilled" ? windowsStatusResult.value : state.windowsStatus,
         checklist: checklistResult.status === "fulfilled" ? checklistResult.value : state.checklist,
         isLoading: false,
-        error: errors.length > 0 ? errors.join(" | ") : null
+        error: errors.length > 0 ? errors.join(" | ") : null,
       }));
-    }
+    },
   }));
 }

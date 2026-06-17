@@ -13,30 +13,30 @@ export default {
         foreground: "hsl(var(--foreground))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))"
+          foreground: "hsl(var(--primary-foreground))",
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))"
+          foreground: "hsl(var(--muted-foreground))",
         },
         accent: {
           DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))"
+          foreground: "hsl(var(--accent-foreground))",
         },
         card: {
           DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))"
-        }
+          foreground: "hsl(var(--card-foreground))",
+        },
       },
       borderRadius: {
         lg: "0.5rem",
         md: "calc(0.5rem - 2px)",
-        sm: "calc(0.5rem - 4px)"
+        sm: "calc(0.5rem - 4px)",
       },
       boxShadow: {
-        glow: "0 18px 60px rgba(0, 0, 0, 0.32)"
-      }
-    }
+        glow: "0 18px 60px rgba(0, 0, 0, 0.32)",
+      },
+    },
   },
-  plugins: []
+  plugins: [],
 } satisfies Config;

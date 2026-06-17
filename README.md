@@ -1,20 +1,12 @@
 # Windows Setup Assistant
 
+[![CI](https://github.com/your-org/windows-setup-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/windows-setup-assistant/actions/workflows/ci.yml)
+[![Release Validation](https://github.com/your-org/windows-setup-assistant/actions/workflows/release-validation.yml/badge.svg)](https://github.com/your-org/windows-setup-assistant/actions/workflows/release-validation.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 A lightweight Windows companion app for the first hour after reinstalling Windows. It combines essential PC information, setup health checks, quick access tools, and exportable system reports in a compact modern desktop dashboard.
 
-The goal is not to clone CPU-Z or ship another heavy OEM utility. Windows Setup Assistant is intentionally small, readable, and useful.
-
 Developer: **Daniil Kuznietsov**
-
-**Developer**: Daniil Kuznietsov
-
-## Screenshots
-
-> Screenshots will be added after the first tagged release.
-
-| Dashboard | Status checks | Setup checklist |
-| --- | --- | --- |
-| `docs/screenshots/dashboard.png` | `docs/screenshots/status.png` | `docs/screenshots/checklist.png` |
 
 ## Features
 
@@ -23,50 +15,69 @@ Developer: **Daniil Kuznietsov**
 - Live monitoring toggle to pause polling and reduce background usage.
 - Expanded CPU/GPU detail panels and all-drive storage cards.
 - Windows setup checks for activation, updates, Defender, pending restart, drivers, internet, and disk space.
-- Setup checklist for GPU drivers, Windows updates, browser setup, restore point, audio testing, and antivirus readiness.
+- Setup checklist for drivers, updates, browser setup, restore point, audio testing, and antivirus readiness.
 - Quick actions for Windows Update, Device Manager, Startup Apps, Installed Apps, Task Manager, and Power Settings.
 - Copyable system summary plus TXT and JSON report export.
 - Secure Electron preload bridge with typed IPC APIs.
-- Compact dark UI built for 1280x720 and 1920x1080 displays.
 
 ## Tech Stack
 
-- Electron
-- React
-- TypeScript
-- Vite
-- TailwindCSS
-- shadcn/ui-style primitives
-- Zustand
-- Framer Motion
-- systeminformation
-- Vitest and React Testing Library
-- electron-builder
+- Electron, React, TypeScript, Vite
+- TailwindCSS, shadcn/ui-style primitives, Framer Motion
+- Zustand for UI/system state
+- systeminformation for hardware data
+- Vitest, React Testing Library, Playwright Electron smoke tests
+- ESLint, Prettier, Husky, GitHub Actions
+- electron-builder NSIS packaging
 
-## Installation
+## Development Setup
 
 ```powershell
 npm install
-```
-
-This project was bootstrapped in an environment where `npm` was not on `PATH`, so a portable Node runtime may exist locally under `.tools/`. That folder is ignored and is not required if your system has Node.js installed normally.
-
-## Development
-
-```powershell
 npm run dev
 ```
 
-The dev script builds the Electron main/preload process once, starts Vite for the renderer, then opens Electron against the local Vite server.
+The dev script builds the Electron main/preload process once, starts Vite for the renderer, then opens Electron against the local Vite server. A portable Node runtime may exist under `.tools/` in local development; it is ignored and not required when Node.js is installed normally.
 
-Useful scripts:
+## Quality Commands
 
 ```powershell
-npm test
+npm run lint
+npm run format:check
 npm run typecheck
+npm run test:unit
+npm run test:integration
+npm run test:regression
+npm run test:e2e
+npm run test:performance
 npm run build
 npm run package
+npm run health-check
 ```
+
+`health-check` is the default local quality gate: lint, format check, typecheck, unit/integration/regression tests, and production build.
+
+## Testing
+
+- `tests/unit`: pure logic and service mapping tests.
+- `tests/integration`: React/Zustand behavior with mocked preload APIs.
+- `tests/regression`: fixed-bug guardrails for preload, packaging paths, Vite base, installer EULA, and Electron security posture.
+- `tests/e2e`: Playwright Electron smoke tests for launch, preload IPC, dashboard rendering, GPU selector, monitoring toggle, storage, and report controls.
+- `tests/performance`: startup, memory, and monitoring regression checks with JSON reports under `.artifacts/performance`.
+
+## CI/CD
+
+GitHub Actions run on Windows:
+
+- `ci.yml`: install, lint, format check, typecheck, unit/integration/regression tests, build, Electron smoke E2E, and performance checks.
+- `release-validation.yml`: builds the NSIS installer and uploads release artifacts.
+
+Local Git hooks are managed by Husky:
+
+- Pre-commit: lint, format check, typecheck.
+- Pre-push: full Vitest suite.
+
+CI is authoritative; local hook bypasses do not bypass repository quality gates.
 
 ## Architecture
 
@@ -77,20 +88,51 @@ electron/
   services/    Windows, hardware, quick action, and report services
 
 src/
-  components/  Reusable dashboard and UI components
+  components/  Dashboard and UI components
   layouts/     Application shell
   pages/       Dashboard page
   services/    Pure diagnostics and report formatting logic
   stores/      Zustand stores
   types/       Shared TypeScript contracts
-  utils/       Formatting and class helpers
+  utils/       Formatting, IPC validation, and helpers
+
+tests/
+  unit/
+  integration/
+  regression/
+  e2e/
+  performance/
 ```
 
-The renderer never gets direct Node access. It calls typed preload methods, and the Electron main process owns system reads, PowerShell commands, file export, clipboard access, and Windows quick actions.
+The renderer has no direct Node access. It calls the preload API, and the Electron main process owns system reads, PowerShell commands, clipboard access, file export, and Windows quick actions.
 
-## Privacy
+## Security
 
-Windows Setup Assistant processes system information locally. It does not upload diagnostics to a cloud service, does not include telemetry, and does not sell personal data. See [Privacy Policy](legal/PRIVACY_POLICY.md).
+The app follows Electron security defaults:
+
+- `contextIsolation: true`
+- `nodeIntegration: false`
+- `sandbox: true`
+- typed preload bridge only
+- denied untrusted new-window creation
+- runtime IPC input validation for quick actions and report export formats
+
+See [Security Review](docs/SECURITY_REVIEW.md).
+
+## Performance Testing
+
+Performance tests track startup time, process memory, and monitoring toggle behavior. They are regression-oriented checks, not lab benchmarks. Reports are written to `.artifacts/performance`.
+
+See [Performance Testing](docs/PERFORMANCE_TESTING.md).
+
+## Build and Release
+
+```powershell
+npm run build
+npm run package
+```
+
+Release output is written to `release/`. The Windows installer is configured with electron-builder and NSIS.
 
 ## Legal
 
@@ -99,38 +141,11 @@ Windows Setup Assistant processes system information locally. It does not upload
 - [Disclaimer](legal/DISCLAIMER.md)
 - [MIT License](LICENSE)
 
-## Testing
+Windows Setup Assistant processes system information locally. It does not upload diagnostics to a cloud service, does not include telemetry, and does not sell personal data.
 
-The project follows a test-first workflow. Current coverage validates:
+## Contributing
 
-- diagnostics severity normalization
-- setup checklist derivation
-- TXT and JSON report formatting
-- Zustand refresh behavior
-- dashboard rendering with mocked preload APIs
-- preload public API and IPC channel contract
-
-Run:
-
-```powershell
-npm test
-```
-
-## Build and Release
-
-Create a production build:
-
-```powershell
-npm run build
-```
-
-Create a Windows installer:
-
-```powershell
-npm run package
-```
-
-Release output is written to `release/`. The app is configured with `electron-builder` for a Windows NSIS installer.
+Keep changes focused, typed, tested, and aligned with the project philosophy: small, clear, useful, and maintainable. See [Quality Gate](docs/QUALITY_GATE.md) and [Architecture Review](docs/ARCHITECTURE_REVIEW.md).
 
 ## Roadmap
 
@@ -144,31 +159,6 @@ Release output is written to `release/`. The app is configured with `electron-bu
 - Optional cloud sync for checklist state
 - Lightweight benchmark snapshots
 
-## Contributing
-
-Issues and pull requests are welcome. Keep changes focused, typed, tested, and aligned with the app philosophy: small, clear, useful, and calm.
-
 ## License
 
 MIT. Copyright (c) 2026 Daniil Kuznietsov.
-
-## Privacy & Legal
-
-Windows Setup Assistant collects and processes system information entirely locally on your PC. No data is sent to remote servers, no personal information is collected, and no telemetry is performed. The application operates with full transparency and user control.
-
-### Privacy Policy
-
-- **Local Processing Only**: All system diagnostics and hardware queries execute locally
-- **No Cloud Collection**: No data leaves your computer
-- **No Telemetry**: Usage is never tracked or reported
-- **No Personal Data Sharing**: Your system information is yours alone
-
-For the full Privacy Policy, see [PRIVACY_POLICY.md](./PRIVACY_POLICY.md).
-
-### End User License Agreement
-
-The application is provided "as is" without warranty. For full terms, see [EULA.md](./EULA.md).
-
-### Disclaimer
-
-Windows Setup Assistant is a diagnostic and utility tool provided to help with Windows post-installation setup. Users assume full responsibility for their use of this application. See [DISCLAIMER.md](./DISCLAIMER.md) for details.

@@ -5,7 +5,7 @@ import type { AssistantApi } from "@/types/preload";
 
 export function ReportPanel({
   api,
-  onNotice
+  onNotice,
 }: {
   api: AssistantApi;
   onNotice?: (message: string, tone: "good" | "warning") => void;
@@ -29,11 +29,19 @@ export function ReportPanel({
           <Clipboard className="h-4 w-4" aria-hidden />
           Copy system summary
         </Button>
-        <Button variant="outline" className="justify-start" onClick={() => void runReportAction(() => api.exportReport("txt"))}>
+        <Button
+          variant="outline"
+          className="justify-start"
+          onClick={() => void runReportAction(() => api.exportReport("txt"))}
+        >
           <FileText className="h-4 w-4" aria-hidden />
           Export TXT
         </Button>
-        <Button variant="outline" className="justify-start" onClick={() => void runReportAction(() => api.exportReport("json"))}>
+        <Button
+          variant="outline"
+          className="justify-start"
+          onClick={() => void runReportAction(() => api.exportReport("json"))}
+        >
           <FileJson className="h-4 w-4" aria-hidden />
           Export JSON
         </Button>

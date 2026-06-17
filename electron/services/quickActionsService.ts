@@ -12,7 +12,7 @@ const launchTargets: Record<QuickActionId, QuickActionLaunchTarget> = {
   "installed-apps": { type: "external", target: "ms-settings:appsfeatures" },
   "task-manager": { type: "command", command: "cmd.exe", args: ["/c", "start", "", "taskmgr.exe"] },
   "power-settings": { type: "external", target: "ms-settings:powersleep" },
-  "test-audio": { type: "external", target: "ms-settings:sound" }
+  "test-audio": { type: "external", target: "ms-settings:sound" },
 };
 
 export function getQuickActionLaunchTarget(actionId: QuickActionId): QuickActionLaunchTarget | null {
@@ -36,7 +36,7 @@ export async function runQuickAction(actionId: QuickActionId): Promise<{ success
     const child = spawn(action.command, action.args, {
       detached: true,
       stdio: "ignore",
-      windowsHide: true
+      windowsHide: true,
     });
     child.unref();
 
@@ -44,7 +44,7 @@ export async function runQuickAction(actionId: QuickActionId): Promise<{ success
   } catch (error) {
     return {
       success: false,
-      message: error instanceof Error ? error.message : "Unable to open quick action."
+      message: error instanceof Error ? error.message : "Unable to open quick action.",
     };
   }
 }

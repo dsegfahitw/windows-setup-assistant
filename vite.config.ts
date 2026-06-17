@@ -8,6 +8,7 @@ const config: UserConfig & {
     environment: string;
     setupFiles: string;
     css: boolean;
+    exclude: string[];
   };
 } = {
   base: "./",
@@ -15,23 +16,24 @@ const config: UserConfig & {
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
-      "@electron": path.resolve(__dirname, "electron")
-    }
+      "@electron": path.resolve(__dirname, "electron"),
+    },
   },
   build: {
     outDir: "dist",
-    emptyOutDir: true
+    emptyOutDir: true,
   },
   server: {
     port: 5173,
-    strictPort: true
+    strictPort: true,
   },
   test: {
     globals: true,
     environment: "jsdom",
     setupFiles: "./vitest.setup.ts",
-    css: true
-  }
+    css: true,
+    exclude: ["node_modules/**", "dist/**", "dist-electron/**", "release/**", "tests/e2e/**", "tests/performance/**"],
+  },
 };
 
 export default defineConfig(config);

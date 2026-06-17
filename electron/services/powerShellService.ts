@@ -10,8 +10,8 @@ export async function runPowerShell(command: string, timeout = 8000): Promise<st
     {
       timeout,
       windowsHide: true,
-      maxBuffer: 1024 * 1024
-    }
+      maxBuffer: 1024 * 1024,
+    },
   );
 
   return stdout.trim();
@@ -29,7 +29,7 @@ export async function runPowerShellJson<T>(command: string, fallback: T, timeout
     } catch (parseError) {
       // Log parse error for debugging but return fallback gracefully
       console.debug(
-        `PowerShell JSON parse error: ${parseError instanceof Error ? parseError.message : String(parseError)}. Output was: ${output.substring(0, 100)}...`
+        `PowerShell JSON parse error: ${parseError instanceof Error ? parseError.message : String(parseError)}. Output was: ${output.substring(0, 100)}...`,
       );
       return fallback;
     }

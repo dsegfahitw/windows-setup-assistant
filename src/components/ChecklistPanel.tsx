@@ -1,8 +1,8 @@
 import { CheckCircle2, Circle, CircleAlert } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import type { SetupChecklistItem } from "@/types/system";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { titleCaseStatus } from "@/utils/format";
+import type { SetupChecklistItem } from "@/types/system";
 
 function ChecklistIcon({ status }: Pick<SetupChecklistItem, "status">) {
   if (status === "complete") {

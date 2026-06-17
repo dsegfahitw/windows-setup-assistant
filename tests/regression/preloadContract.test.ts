@@ -9,7 +9,7 @@ describe("preload API contract", () => {
       "getSetupChecklist",
       "runQuickAction",
       "copySystemSummary",
-      "exportReport"
+      "exportReport",
     ]);
   });
 

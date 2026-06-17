@@ -4,7 +4,7 @@ import type {
   QuickActionId,
   ReportFormat,
   SetupChecklistItem,
-  WindowsStatusSnapshot
+  WindowsStatusSnapshot,
 } from "./system.js";
 
 export interface AssistantApi {

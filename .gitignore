@@ -8,6 +8,9 @@ release/
 *.log
 npm-debug.log*
 coverage/
+.artifacts/
+playwright-report/
+test-results/
 *.local
 .env
 .env.*

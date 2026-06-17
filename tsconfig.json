@@ -8,7 +8,11 @@
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "strict": true,
+    "exactOptionalPropertyTypes": true,
     "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noUncheckedIndexedAccess": true,
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
@@ -21,5 +25,13 @@
       "@electron/*": ["electron/*"]
     }
   },
-  "include": ["src", "tests", "vite.config.ts", "vitest.setup.ts"]
+  "include": [
+    "src",
+    "tests",
+    "vite.config.ts",
+    "vitest.setup.ts",
+    "tailwind.config.ts",
+    "playwright.config.ts",
+    "playwright.performance.config.ts"
+  ]
 }

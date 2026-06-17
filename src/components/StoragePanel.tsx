@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 import { HardDrive, Zap } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Badge } from "@/components/ui/badge";
-import type { StorageDrive } from "@/types/system";
 import { formatBytes, formatPercent } from "@/utils/format";
+import type { StorageDrive } from "@/types/system";
 
 interface StoragePanelProps {
   drives: StorageDrive[];
@@ -36,7 +36,8 @@ export function StoragePanel({ drives }: StoragePanelProps) {
       </CardHeader>
       <CardContent className="space-y-3">
         {drives.map((drive, idx) => {
-          const usagePercent = drive.totalBytes > 0 ? ((drive.totalBytes - drive.freeBytes) / drive.totalBytes) * 100 : 0;
+          const usagePercent =
+            drive.totalBytes > 0 ? ((drive.totalBytes - drive.freeBytes) / drive.totalBytes) * 100 : 0;
           const usedBytes = drive.totalBytes - drive.freeBytes;
 
           return (
