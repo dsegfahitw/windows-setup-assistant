@@ -117,6 +117,8 @@ The app follows Electron security defaults:
 - denied untrusted new-window creation
 - runtime IPC input validation for quick actions and report export formats
 
+The current dependency security baseline is clean under `npm audit --audit-level=high` after upgrading Electron, electron-builder, Vite, Vitest, the React Vite plugin, and concurrently to pinned migration targets.
+
 See [Security Review](docs/SECURITY_REVIEW.md).
 
 ## Performance Testing

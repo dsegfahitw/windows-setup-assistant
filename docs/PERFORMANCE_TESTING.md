@@ -31,3 +31,14 @@ Current thresholds are intentionally generous:
 - Working set: under 500 MB when measurable.
 
 These thresholds should be tightened after collecting stable data on target Windows 10/11 machines.
+
+## Current Baseline
+
+Measured on 2026-06-17 after the security dependency migration:
+
+- Startup to dashboard-ready marker: 946 ms.
+- Approximate Electron process working set: 8 MB.
+- NSIS installer size: 103,980,476 bytes.
+- Renderer bundle: 358.39 kB raw, 113.97 kB gzip.
+
+The dependency migration kept the renderer bundle slightly smaller than the previous Vite 6 baseline while preserving the same smoke-test coverage.

@@ -25,6 +25,25 @@ Windows Setup Assistant is a local desktop utility. It reads system information 
 - `tests/regression/preloadContract.test.ts` checks the public preload API contract.
 - `tests/regression/packagedPreload.test.ts` protects the packaged `.cjs` preload path.
 
+## Dependency Security Baseline
+
+Security dependency migration completed on 2026-06-17 using Node.js 22:
+
+- `concurrently`: `10.0.3`
+- `vite`: `8.0.16`
+- `@vitejs/plugin-react`: `6.0.2`
+- `vitest`: `4.1.9`
+- `electron`: `42.4.1`
+- `electron-builder`: `26.15.3`
+
+Validation result:
+
+```powershell
+npm audit --audit-level=high
+```
+
+Current result: `found 0 vulnerabilities`.
+
 ## Remaining Security Work
 
 - Add code signing before public distribution.
