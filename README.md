@@ -12,6 +12,8 @@ Current version: `v0.2.0-alpha`.
 
 This is the second alpha release. It includes production hardening, security dependency upgrades, automated QA improvements, release documentation, and packaging validation. Automated validation currently passes, but manual installer GUI install/uninstall testing must still be completed before wider public distribution.
 
+Release artifacts are available from [GitHub Releases](https://github.com/dsegfahitw/windows-setup-assistant/releases/tag/v0.2.0-alpha).
+
 ## Features
 
 - Live hardware overview for CPU, GPU, memory, storage, motherboard, BIOS, OS, uptime, and battery state.
