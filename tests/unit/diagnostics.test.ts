@@ -17,8 +17,8 @@ describe("diagnosticsService", () => {
       checks: [
         { id: "internet", label: "Internet", status: "good", detail: "Connected" },
         { id: "pendingRestart", label: "Pending restart", status: "warning", detail: "Restart recommended" },
-        { id: "diskSpace", label: "Disk space", status: "critical", detail: "Low disk space" }
-      ]
+        { id: "diskSpace", label: "Disk space", status: "critical", detail: "Low disk space" },
+      ],
     };
 
     expect(summarizeStatus(snapshot)).toBe("critical");
@@ -30,8 +30,8 @@ describe("diagnosticsService", () => {
       checks: [
         { id: "windowsUpdate", label: "Windows Update", status: "good", detail: "Up to date" },
         { id: "defender", label: "Windows Defender", status: "warning", detail: "Attention needed" },
-        { id: "drivers", label: "Drivers", status: "good", detail: "No missing devices detected" }
-      ]
+        { id: "drivers", label: "Drivers", status: "good", detail: "No missing devices detected" },
+      ],
     };
 
     const checklist = createSetupChecklist(snapshot);
@@ -40,8 +40,8 @@ describe("diagnosticsService", () => {
       expect.arrayContaining([
         expect.objectContaining({ id: "windows-updated", status: "complete" }),
         expect.objectContaining({ id: "antivirus-enabled", status: "needs-attention" }),
-        expect.objectContaining({ id: "gpu-drivers", status: "complete" })
-      ])
+        expect.objectContaining({ id: "gpu-drivers", status: "complete" }),
+      ]),
     );
   });
 });

@@ -8,7 +8,7 @@ export const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDi
       className={cn("rounded-lg border border-white/10 bg-card/82 shadow-glow backdrop-blur-xl", className)}
       {...props}
     />
-  )
+  ),
 );
 Card.displayName = "Card";
 

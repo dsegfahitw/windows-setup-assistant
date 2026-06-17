@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
-import type { ReactNode } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import type { ReactNode } from "react";
 
 interface MetricCardProps {
   title: string;
   value: string;
   detail: string;
-  usage?: number | null;
+  usage?: number | null | undefined;
   headerAction?: ReactNode;
 }
 

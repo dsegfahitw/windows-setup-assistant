@@ -2,37 +2,20 @@ import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { useUiStore } from "@/stores/uiStore";
+import { hardwareSnapshotFixture, windowsStatusFixture } from "../fixtures/system";
 import type { AssistantApi } from "@/types/preload";
 
 const api: AssistantApi = {
-  getHardwareSnapshot: vi.fn().mockResolvedValue({
-    generatedAt: "2026-05-19T10:00:00.000Z",
-    cpu: { name: "AMD Ryzen 7", usagePercent: 24, temperatureCelsius: 63 },
-    gpu: {
-      selectedId: "gpu-0",
-      all: [
-        { id: "gpu-0", name: "NVIDIA RTX", usagePercent: 41 },
-        { id: "gpu-1", name: "AMD Radeon", usagePercent: 12 }
-      ]
-    },
-    memory: { totalBytes: 32_000_000_000, usedBytes: 12_000_000_000 },
-    storage: [{ name: "System", mount: "C:", totalBytes: 1_000_000_000_000, freeBytes: 400_000_000_000 }],
-    motherboard: { manufacturer: "ASUS", model: "Prime" },
-    bios: { vendor: "American Megatrends", version: "1.2.3" },
-    os: { distro: "Microsoft Windows 11 Pro", release: "10.0.26100", arch: "x64" },
-    uptimeSeconds: 3600,
-    battery: null
-  }),
-  getWindowsStatus: vi.fn().mockResolvedValue({
-    generatedAt: "2026-05-19T10:00:00.000Z",
-    checks: [{ id: "internet", label: "Internet", status: "good", detail: "Connected" }]
-  }),
-  getSetupChecklist: vi.fn().mockResolvedValue([
-    { id: "windows-updated", label: "Windows updated", status: "complete", description: "Updates are current." }
-  ]),
+  getHardwareSnapshot: vi.fn().mockResolvedValue(hardwareSnapshotFixture),
+  getWindowsStatus: vi.fn().mockResolvedValue(windowsStatusFixture),
+  getSetupChecklist: vi
+    .fn()
+    .mockResolvedValue([
+      { id: "windows-updated", label: "Windows updated", status: "complete", description: "Updates are current." },
+    ]),
   runQuickAction: vi.fn(),
   copySystemSummary: vi.fn(),
-  exportReport: vi.fn()
+  exportReport: vi.fn(),
 };
 
 describe("DashboardPage", () => {
@@ -42,7 +25,7 @@ describe("DashboardPage", () => {
       compactMode: false,
       isMonitoringEnabled: true,
       selectedGpuId: null,
-      pollingIntervalMs: 10000
+      pollingIntervalMs: 10000,
     });
   });
 

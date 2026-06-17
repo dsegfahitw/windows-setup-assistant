@@ -1,9 +1,8 @@
 import si from "systeminformation";
 import type { HardwareSnapshot, GpuList } from "../../src/types/system.js";
+import type { StorageDrive } from "../../src/types/system.js";
 
-let staticCache:
-  | (Pick<HardwareSnapshot, "motherboard" | "bios" | "os"> & { cachedAt: number })
-  | null = null;
+let staticCache: (Pick<HardwareSnapshot, "motherboard" | "bios" | "os"> & { cachedAt: number }) | null = null;
 const STATIC_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
 
 function safeName(value: string | undefined, fallback: string): string {
@@ -31,6 +30,14 @@ function finiteString(value: unknown): string | null {
   return typeof value === "string" && value.trim().length > 0 ? value.trim() : null;
 }
 
+function normalizeDriveType(type: string | undefined): Exclude<StorageDrive["type"], undefined> {
+  if (type === "SSD" || type === "HDD" || type === "NVMe") {
+    return type;
+  }
+
+  return "Unknown";
+}
+
 function sumCacheBytes(...values: Array<number | null | undefined>): number | null {
   const total = values.reduce<number>((sum, value) => sum + (typeof value === "number" && value > 0 ? value : 0), 0);
   return total > 0 ? total : null;
@@ -50,7 +57,7 @@ function estimateBatteryRemainingMinutes(
   percent: number | undefined,
   isCharging: boolean | undefined,
   currentCapacity: number | undefined,
-  chargeRate: number | undefined
+  chargeRate: number | undefined,
 ): number | null {
   // If charging, remaining time until full; if discharging, remaining time until empty
   // This is rough estimation based on charge rate
@@ -79,8 +86,8 @@ export async function getHardwareSnapshot(): Promise<HardwareSnapshot> {
     si.graphics().catch(() => ({ controllers: [] })),
     si.mem(),
     si.fsSize().catch(() => []),
-    si.time(),
-    si.battery().catch(() => ({ hasBattery: false }))
+    Promise.resolve(si.time()),
+    si.battery().catch(() => ({ hasBattery: false })),
   ]);
 
   const battery = batteryResult as {
@@ -97,69 +104,70 @@ export async function getHardwareSnapshot(): Promise<HardwareSnapshot> {
     const [baseboard, bios, os] = await Promise.all([
       si.baseboard().catch(() => ({ manufacturer: "", model: "" })),
       si.bios().catch(() => ({ vendor: "", version: "" })),
-      si.osInfo().catch(() => ({ distro: "Windows", release: "", arch: process.arch }))
+      si.osInfo().catch(() => ({ distro: "Windows", release: "", arch: process.arch })),
     ]);
 
     staticCache = {
       cachedAt: Date.now(),
       motherboard: {
         manufacturer: safeName(baseboard.manufacturer, "Unknown vendor"),
-        model: safeName(baseboard.model, "Unknown board")
+        model: safeName(baseboard.model, "Unknown board"),
       },
       bios: {
         vendor: safeName(bios.vendor, "Unknown BIOS"),
-        version: safeName(bios.version, "Unknown version")
+        version: safeName(bios.version, "Unknown version"),
       },
       os: {
         distro: safeName(os.distro, "Microsoft Windows"),
         release: safeName(os.release, "Unknown release"),
-        arch: safeName(os.arch, process.arch)
-      }
+        arch: safeName(os.arch, process.arch),
+      },
     };
   }
 
   const staticInfo = staticCache ?? {
     motherboard: {
       manufacturer: "Unknown vendor",
-      model: "Unknown board"
+      model: "Unknown board",
     },
     bios: {
       vendor: "Unknown BIOS",
-      version: "Unknown version"
+      version: "Unknown version",
     },
     os: {
       distro: "Microsoft Windows",
       release: "Unknown release",
-      arch: process.arch
+      arch: process.arch,
     },
-    cachedAt: Date.now()
+    cachedAt: Date.now(),
   };
 
   // Build GPU list with all controllers
-  const gpuList: GpuList | null = graphics.controllers.length > 0
-    ? {
-        all: graphics.controllers.map((gpu, idx) => ({
-          id: `gpu-${idx}`,
-          name: safeName(gpu.model, "Unknown GPU"),
-          vendor: finiteString(gpu.vendor),
-          vramBytes: gpu.vram ? gpu.vram * 1024 * 1024 : null, // Convert MB to bytes
-          vramUsedBytes: typeof gpu.memoryUsed === "number" ? gpu.memoryUsed * 1024 * 1024 : null,
-          memoryType: null,
-          busWidthBits: null,
-          usagePercent: typeof gpu.utilizationGpu === "number" ? gpu.utilizationGpu : null,
-          temperatureCelsius: typeof gpu.temperatureGpu === "number" ? gpu.temperatureGpu : null,
-          coreClockMHz: finiteNumber(gpu.clockCore),
-          memoryClockMHz: finiteNumber(gpu.clockMemory),
-          clockSpeedMHz: finiteNumber(gpu.clockCore),
-          driverVersion: finiteString(gpu.driverVersion),
-          directXVersion: null,
-          cudaSupport: null,
-          openClSupport: null,
-          pcieGeneration: finiteString(gpu.bus)
-        })),
-        selectedId: "gpu-0"
-      }
-    : null;
+  const gpuList: GpuList | null =
+    graphics.controllers.length > 0
+      ? {
+          all: graphics.controllers.map((gpu, idx) => ({
+            id: `gpu-${idx}`,
+            name: safeName(gpu.model, "Unknown GPU"),
+            vendor: finiteString(gpu.vendor),
+            vramBytes: gpu.vram ? gpu.vram * 1024 * 1024 : null, // Convert MB to bytes
+            vramUsedBytes: typeof gpu.memoryUsed === "number" ? gpu.memoryUsed * 1024 * 1024 : null,
+            memoryType: null,
+            busWidthBits: null,
+            usagePercent: typeof gpu.utilizationGpu === "number" ? gpu.utilizationGpu : null,
+            temperatureCelsius: typeof gpu.temperatureGpu === "number" ? gpu.temperatureGpu : null,
+            coreClockMHz: finiteNumber(gpu.clockCore),
+            memoryClockMHz: finiteNumber(gpu.clockMemory),
+            clockSpeedMHz: finiteNumber(gpu.clockCore),
+            driverVersion: finiteString(gpu.driverVersion),
+            directXVersion: null,
+            cudaSupport: null,
+            openClSupport: null,
+            pcieGeneration: finiteString(gpu.bus),
+          })),
+          selectedId: "gpu-0",
+        }
+      : null;
 
   return {
     generatedAt: new Date().toISOString(),
@@ -174,7 +182,7 @@ export async function getHardwareSnapshot(): Promise<HardwareSnapshot> {
       cache: {
         l1Bytes: sumCacheBytes(cpu.cache?.l1d, cpu.cache?.l1i),
         l2Bytes: finiteNumber(cpu.cache?.l2),
-        l3Bytes: finiteNumber(cpu.cache?.l3)
+        l3Bytes: finiteNumber(cpu.cache?.l3),
       },
       architecture: process.arch,
       processNode: null,
@@ -183,20 +191,20 @@ export async function getHardwareSnapshot(): Promise<HardwareSnapshot> {
       socket: finiteString(cpu.socket),
       currentFrequencyMHz: toMHz(cpuSpeed.avg),
       usagePercent: Math.round(cpuLoad.currentLoad),
-      temperatureCelsius: typeof cpuTemperature.main === "number" ? cpuTemperature.main : null
+      temperatureCelsius: typeof cpuTemperature.main === "number" ? cpuTemperature.main : null,
     },
     gpu: gpuList,
     memory: {
       totalBytes: memory.total,
-      usedBytes: memory.active
+      usedBytes: memory.active,
     },
     storage: storage.map((drive) => ({
       name: safeName(drive.fs, "Local disk"),
       mount: safeName(drive.mount, "Disk"),
       totalBytes: drive.size,
       freeBytes: drive.available,
-      type: drive.type === "SSD" ? "SSD" : drive.type === "HDD" ? "HDD" : "Unknown" as any,
-      filesystemType: drive.fs ?? null
+      type: normalizeDriveType(drive.type),
+      filesystemType: drive.fs ?? null,
     })),
     motherboard: staticInfo.motherboard,
     bios: staticInfo.bios,
@@ -219,10 +227,10 @@ export async function getHardwareSnapshot(): Promise<HardwareSnapshot> {
             battery.percent,
             battery.isCharging,
             battery.currentCapacity,
-            battery.chargeRate
+            battery.chargeRate,
           ),
-          chargeRate: battery.chargeRate ?? null
+          chargeRate: battery.chargeRate ?? null,
         }
-      : null
+      : null,
   };
 }

@@ -19,5 +19,5 @@ export const useUiStore = create<UiState>((set) => ({
   selectedGpuId: null,
   setSelectedGpuId: (id: string | null) => set({ selectedGpuId: id }),
   pollingIntervalMs: 10000,
-  setPollingIntervalMs: (ms: number) => set({ pollingIntervalMs: ms })
+  setPollingIntervalMs: (ms: number) => set({ pollingIntervalMs: ms }),
 }));

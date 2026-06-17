@@ -2,83 +2,80 @@
 
 All notable changes to Windows Setup Assistant are documented in this file.
 
-## [0.1.0] - 2026-05-19
+## [v0.2.0-alpha] - 2026-06-17
 
-### Security
-- 🔒 **Enabled Electron sandbox mode** - Changed `sandbox: false` to `sandbox: true` for renderer process isolation
-- 🔒 **Enhanced web preferences** - Added `enableRemoteModule: false` and `allowRunningInsecureContent: false`
-- 🔒 **Secured preload API** - Whitelist-only IPC channels with `contextIsolation: true`
+This is the second alpha release. It focuses on production hardening, security dependency migration, automated QA, release documentation, and responsible release preparation.
 
-### Performance
-- ⚡ **Optimized polling interval** - Increased from 5 seconds to 10 seconds to improve battery life
-- ⚡ **Implemented hardware cache TTL** - Static hardware info cached for 5 minutes to reduce system calls
-- ⚡ **Debounced quick actions** - Prevent multiple simultaneous action executions
+### Added
 
-### Stability
-- 🛡️ **Added error boundary component** - Graceful recovery from component crashes
-- 🛡️ **Enhanced error handling** - Better error context in PowerShell output parsing
-- 🛡️ **Multi-DNS fallback** - Internet check now tries google.com and cloudflare.com if microsoft.com fails
+- Production engineering hardening.
+- ESLint and Prettier quality tooling.
+- Stricter TypeScript configuration.
+- Vitest unit, integration, and regression test structure.
+- Playwright Electron smoke testing.
+- Performance regression testing.
+- GitHub Actions CI workflow.
+- Release validation workflow.
+- Husky pre-commit and pre-push hooks.
+- Documentation for quality gate, security review, performance testing, and architecture review.
+- Release QA checklist and GitHub release guide.
+- SHA256 installer checksum generation script.
 
-### User Experience
-- 🎨 **Added skeleton loaders** - Visual feedback during initial data loading
-- 🎨 **Keyboard shortcuts** - Ctrl+R to refresh dashboard
-- 🎨 **Improved report formatting** - Enhanced TXT/JSON reports with better structure and timestamps
-- 🎨 **Loading states for actions** - Quick action buttons show loading spinner
-- 🎨 **Better status messages** - Clear feedback on action success/failure
+### Changed
 
-### Developer Experience
-- 📝 **Improved test coverage** - Updated tests for new report format
-- 📝 **Better error logging** - Structured logging for debugging PowerShell issues
-- 📝 **Code organization** - Clean architecture maintained throughout
+- Upgraded Electron, Vite, Vitest, electron-builder, `@vitejs/plugin-react`, and concurrently.
+- Updated electron-builder config for builder 26 compatibility.
+- Improved security dependency baseline.
+- Improved README and technical documentation.
+- Preserved secure Electron architecture and CommonJS runtime preload compatibility.
 
-### Bug Fixes
-- Fixed: PowerShell JSON parsing could crash on malformed output
-- Fixed: Internet check relied on single DNS server
-- Fixed: Hardware static data cached indefinitely
-- Fixed: No recovery from component render errors
-- Fixed: Missing loading indicators during data fetch
-- Fixed: Quick actions could be triggered multiple times rapidly
+### Fixed
+
+- Resolved high-level npm audit vulnerabilities.
+- Preserved installer script compatibility after dependency upgrades.
+- Preserved Electron security regression coverage.
+
+### Validation
+
+- `npm audit --audit-level=high`: 0 vulnerabilities.
+- `npm run health-check`: passed.
+- `npm run test:e2e`: passed.
+- `npm run test:performance`: passed.
+- `npm run package`: passed.
 
 ### Known Limitations
-- Temperature monitoring depends on WMI availability
-- GPU detection limited to GPU detected by systeminformation library
-- Battery health calculated from maxCapacity/designedCapacity when available
+
+- Manual installer GUI install/uninstall validation is still required before wider public distribution.
+- Code signing is not configured.
+- Some Windows diagnostics remain best-effort on restricted or non-admin systems.
+
+## [v0.1.0-alpha] - Initial MVP
+
+Initial alpha release focused on the Windows Setup Assistant MVP.
+
+### Added
+
+- Windows system dashboard.
+- CPU/GPU overview.
+- GPU selector.
+- Storage overview.
+- Battery and uptime display.
+- Setup checklist.
+- Live/Pause monitoring toggle.
+- Report export.
+- NSIS installer.
+- Legal documents.
 
 ---
 
-## Future Enhancements (Planned)
+## Future Enhancements
 
-- [ ] Portable mode (no installer required)
-- [ ] Tray mode and compact widget view
-- [ ] Startup impact analyzer
-- [ ] Temperature alerts and notifications
-- [ ] Driver updater workflow
-- [ ] Plugin system for custom setup checks
-- [ ] AI recommendations for post-install setup
-- [ ] Optional cloud sync for checklist state
-- [ ] Lightweight benchmark snapshots
-
----
-
-## Development Notes
-
-### Recent QA Improvements
-All code was audited by a senior QA engineer. 11 issues fixed, 3 remaining as low-priority enhancements.
-
-**Security Audit**: Passed ✅  
-**Performance Audit**: Passed ✅  
-**Stability Audit**: Passed ✅  
-**UX Audit**: Passed ✅  
-
-### Testing
-- Unit tests: Passing
-- Integration tests: Passing
-- Manual testing: Desktop responsiveness, error recovery, data accuracy
-- Build process: Verified on Windows 11
-
-### Next Release Goals
-- Extended runtime testing (8+ hours)
-- Multi-display support validation
-- Accessibility improvements (WCAG)
-- Localization support
-
+- Portable mode.
+- Tray mode and compact widget view.
+- Startup impact analyzer.
+- Temperature alerts and notifications.
+- Driver updater workflow.
+- Plugin system for custom setup checks.
+- AI recommendations for post-install setup.
+- Optional cloud sync for checklist state.
+- Lightweight benchmark snapshots.

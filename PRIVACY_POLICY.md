@@ -13,6 +13,7 @@ Windows Setup Assistant is committed to protecting your privacy. This Privacy Po
 ### What We Collect
 
 Windows Setup Assistant accesses and displays the following system information for diagnostic and monitoring purposes:
+
 - CPU specifications and usage metrics
 - GPU information and performance data
 - Memory usage statistics
@@ -27,6 +28,7 @@ Windows Setup Assistant accesses and displays the following system information f
 ### Where Information Stays
 
 **All system information is processed exclusively on your local computer.** We do not:
+
 - Send any system data to remote servers
 - Collect any personal information
 - Track your usage patterns or behavior
@@ -38,6 +40,7 @@ Windows Setup Assistant accesses and displays the following system information f
 ## Local Processing Only
 
 Windows Setup Assistant operates entirely offline on your machine. The application:
+
 - Queries local Windows APIs and system interfaces
 - Analyzes data locally using built-in Windows tools
 - Stores temporary data in application memory only
@@ -52,6 +55,7 @@ Windows Setup Assistant does not integrate with third-party analytics, cloud ser
 ## Data Security
 
 Because all processing occurs locally:
+
 - Your data never leaves your device
 - System information is not transmitted
 - No credentials or personal data is collected
@@ -60,6 +64,7 @@ Because all processing occurs locally:
 ## User Rights
 
 You have complete control over:
+
 - What system information is queried and displayed
 - Whether the application monitors your system
 - When reports are generated and exported

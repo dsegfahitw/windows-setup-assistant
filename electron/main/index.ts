@@ -1,8 +1,9 @@
-import { app, BrowserWindow, ipcMain, shell } from "electron";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { IPC_CHANNELS } from "../preload/api.js";
+import { app, BrowserWindow, ipcMain, shell } from "electron";
 import { createSetupChecklist } from "../../src/services/diagnosticsService.js";
+import { isQuickActionId, isReportFormat } from "../../src/utils/ipcValidation.js";
+import { IPC_CHANNELS } from "../preload/api.js";
 import { getHardwareSnapshot } from "../services/hardwareService.js";
 import { runQuickAction } from "../services/quickActionsService.js";
 import { copySystemSummary, exportReport } from "../services/reportExportService.js";
@@ -29,12 +30,12 @@ async function readWindowsStatus() {
 async function ensureReportPayload() {
   const [hardwareResult, windowsResult] = await Promise.allSettled([
     lastHardwareSnapshot ? Promise.resolve(lastHardwareSnapshot) : readHardwareSnapshot(),
-    lastWindowsStatus ? Promise.resolve(lastWindowsStatus) : readWindowsStatus()
+    lastWindowsStatus ? Promise.resolve(lastWindowsStatus) : readWindowsStatus(),
   ]);
 
   return {
     hardware: hardwareResult.status === "fulfilled" ? hardwareResult.value : null,
-    windows: windowsResult.status === "fulfilled" ? windowsResult.value : null
+    windows: windowsResult.status === "fulfilled" ? windowsResult.value : null,
   };
 }
 
@@ -46,16 +47,26 @@ function registerIpcHandlers() {
       lastWindowsStatus ??
       (await readWindowsStatus().catch(() => ({
         generatedAt: new Date().toISOString(),
-        checks: []
+        checks: [],
       })));
     return createSetupChecklist(windows);
   });
-  ipcMain.handle(IPC_CHANNELS.runQuickAction, (_event, actionId) => runQuickAction(actionId));
+  ipcMain.handle(IPC_CHANNELS.runQuickAction, (_event, actionId: unknown) => {
+    if (!isQuickActionId(actionId)) {
+      return { success: false, message: "Unsupported quick action." };
+    }
+
+    return runQuickAction(actionId);
+  });
   ipcMain.handle(IPC_CHANNELS.copySystemSummary, async () => {
     const { hardware, windows } = await ensureReportPayload();
     return copySystemSummary(hardware, windows);
   });
-  ipcMain.handle(IPC_CHANNELS.exportReport, async (_event, format) => {
+  ipcMain.handle(IPC_CHANNELS.exportReport, async (_event, format: unknown) => {
+    if (!isReportFormat(format)) {
+      return { success: false, message: "Unsupported report format." };
+    }
+
     const { hardware, windows } = await ensureReportPayload();
     return exportReport(format, hardware, windows);
   });
@@ -75,8 +86,8 @@ async function createMainWindow() {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
-      allowRunningInsecureContent: false
-    }
+      allowRunningInsecureContent: false,
+    },
   });
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
@@ -92,16 +103,22 @@ async function createMainWindow() {
   }
 }
 
-app.whenReady().then(async () => {
-  registerIpcHandlers();
-  await createMainWindow();
+void app
+  .whenReady()
+  .then(async () => {
+    registerIpcHandlers();
+    await createMainWindow();
 
-  app.on("activate", () => {
-    if (BrowserWindow.getAllWindows().length === 0) {
-      void createMainWindow();
-    }
+    app.on("activate", () => {
+      if (BrowserWindow.getAllWindows().length === 0) {
+        void createMainWindow();
+      }
+    });
+  })
+  .catch((error: unknown) => {
+    console.error("Failed to start Windows Setup Assistant.", error);
+    app.quit();
   });
-});
 
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") {

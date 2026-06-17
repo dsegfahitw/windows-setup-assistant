@@ -6,7 +6,7 @@ const IPC_CHANNELS = {
   getSetupChecklist: "assistant:setup:get-checklist",
   runQuickAction: "assistant:quick-actions:run",
   copySystemSummary: "assistant:report:copy-summary",
-  exportReport: "assistant:report:export"
+  exportReport: "assistant:report:export",
 };
 
 contextBridge.exposeInMainWorld("windowsAssistant", {
@@ -15,5 +15,5 @@ contextBridge.exposeInMainWorld("windowsAssistant", {
   getSetupChecklist: () => ipcRenderer.invoke(IPC_CHANNELS.getSetupChecklist),
   runQuickAction: (actionId) => ipcRenderer.invoke(IPC_CHANNELS.runQuickAction, actionId),
   copySystemSummary: () => ipcRenderer.invoke(IPC_CHANNELS.copySystemSummary),
-  exportReport: (format) => ipcRenderer.invoke(IPC_CHANNELS.exportReport, format)
+  exportReport: (format) => ipcRenderer.invoke(IPC_CHANNELS.exportReport, format),
 });

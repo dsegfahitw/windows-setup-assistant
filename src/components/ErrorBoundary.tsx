@@ -1,5 +1,5 @@
-import React, { type ReactNode } from "react";
 import { AlertCircle, RefreshCw } from "lucide-react";
+import React, { type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -19,7 +19,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
     this.state = {
       hasError: false,
       error: null,
-      errorCount: 0
+      errorCount: 0,
     };
   }
 
@@ -27,10 +27,10 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
     return { hasError: true, error };
   }
 
-  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+  override componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.error("Error caught by boundary:", error, errorInfo);
     this.setState((prev) => ({
-      errorCount: prev.errorCount + 1
+      errorCount: prev.errorCount + 1,
     }));
   }
 
@@ -38,7 +38,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
     this.setState({ hasError: false, error: null });
   };
 
-  render() {
+  override render() {
     if (this.state.hasError) {
       const isDevelopment = process.env.NODE_ENV === "development";
 

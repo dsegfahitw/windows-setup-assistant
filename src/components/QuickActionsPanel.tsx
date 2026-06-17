@@ -1,22 +1,22 @@
+import { AppWindow, Bolt, Boxes, HardDrive, Power, RefreshCw, type LucideIcon } from "lucide-react";
 import { useState } from "react";
-import { AppWindow, Bolt, Boxes, HardDrive, Power, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { AssistantApi } from "@/types/preload";
 import type { QuickActionId } from "@/types/system";
 
-const actions: Array<{ id: QuickActionId; label: string; icon: React.ComponentType<{ className?: string }> }> = [
+const actions: Array<{ id: QuickActionId; label: string; icon: LucideIcon }> = [
   { id: "windows-update", label: "Open Windows Update", icon: RefreshCw },
   { id: "device-manager", label: "Open Device Manager", icon: HardDrive },
   { id: "startup-apps", label: "Open Startup Apps", icon: Bolt },
   { id: "installed-apps", label: "Open Installed Apps", icon: Boxes },
   { id: "task-manager", label: "Open Task Manager", icon: AppWindow },
-  { id: "power-settings", label: "Open Power Settings", icon: Power }
+  { id: "power-settings", label: "Open Power Settings", icon: Power },
 ];
 
 export function QuickActionsPanel({
   api,
-  onNotice
+  onNotice,
 }: {
   api: AssistantApi;
   onNotice?: (message: string, tone: "good" | "warning") => void;

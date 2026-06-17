@@ -1,15 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
-import { useStore } from "zustand";
 import { motion } from "framer-motion";
 import { Activity, BatteryCharging, CalendarClock, MonitorCog } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { useStore } from "zustand";
 import { ChecklistPanel } from "@/components/ChecklistPanel";
 import { GpuSelector } from "@/components/GpuSelector";
 import { HardwareDetails } from "@/components/HardwareDetails";
 import { MetricCard } from "@/components/MetricCard";
-import { MetricCardSkeleton, StatusPanelSkeleton } from "@/components/SkeletonLoaders";
 import { MonitoringToggle } from "@/components/MonitoringToggle";
 import { QuickActionsPanel } from "@/components/QuickActionsPanel";
 import { ReportPanel } from "@/components/ReportPanel";
+import { MetricCardSkeleton, StatusPanelSkeleton } from "@/components/SkeletonLoaders";
 import { StatusPanel } from "@/components/StatusPanel";
 import { StoragePanel } from "@/components/StoragePanel";
 import { Badge } from "@/components/ui/badge";
@@ -17,16 +17,17 @@ import { Button } from "@/components/ui/button";
 import { AppShell } from "@/layouts/AppShell";
 import { createSystemStore } from "@/stores/systemStore";
 import { useUiStore } from "@/stores/uiStore";
+import { formatBytes, formatPercent, formatTemperature, formatUptime } from "@/utils/format";
 import type { AssistantApi } from "@/types/preload";
 import type { BatteryInfo } from "@/types/system";
-import { formatBytes, formatPercent, formatTemperature, formatUptime } from "@/utils/format";
 
 function batterySummary(battery: BatteryInfo | null | undefined): string {
   if (!battery?.hasBattery) {
     return "No battery detected";
   }
 
-  const charging = battery.isCharging === true ? "Charging" : battery.isCharging === false ? "Discharging" : "State unknown";
+  const charging =
+    battery.isCharging === true ? "Charging" : battery.isCharging === false ? "Discharging" : "State unknown";
   const remaining =
     typeof battery.remainingMinutes === "number"
       ? ` / ${Math.floor(battery.remainingMinutes / 60)}h ${battery.remainingMinutes % 60}m`
@@ -38,7 +39,8 @@ function batterySummary(battery: BatteryInfo | null | undefined): string {
 export function DashboardPage({ api }: { api: AssistantApi }) {
   const store = useMemo(() => createSystemStore(api), [api]);
   const { hardware, windowsStatus, checklist, isLoading, error, refresh } = useStore(store);
-  const { isMonitoringEnabled, setMonitoringEnabled, selectedGpuId, setSelectedGpuId, pollingIntervalMs } = useUiStore();
+  const { isMonitoringEnabled, setMonitoringEnabled, selectedGpuId, setSelectedGpuId, pollingIntervalMs } =
+    useUiStore();
   const [lastRefresh, setLastRefresh] = useState<string>("Initializing");
   const [notice, setNotice] = useState<{ message: string; tone: "good" | "warning" } | null>(null);
 
@@ -54,7 +56,9 @@ export function DashboardPage({ api }: { api: AssistantApi }) {
     };
 
     void refreshNow();
-    const interval = window.setInterval(refreshNow, pollingIntervalMs);
+    const interval = window.setInterval(() => {
+      void refreshNow();
+    }, pollingIntervalMs);
 
     return () => window.clearInterval(interval);
   }, [refresh, isMonitoringEnabled, pollingIntervalMs]);
@@ -125,7 +129,9 @@ export function DashboardPage({ api }: { api: AssistantApi }) {
           <div className="rounded-md border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-muted-foreground">
             {error ? <span className="text-amber-200">Refresh issue: {error}</span> : null}
             {error && notice ? <span className="px-2 text-white/30">|</span> : null}
-            {notice ? <span className={notice.tone === "good" ? "text-emerald-200" : "text-amber-200"}>{notice.message}</span> : null}
+            {notice ? (
+              <span className={notice.tone === "good" ? "text-emerald-200" : "text-amber-200"}>{notice.message}</span>
+            ) : null}
           </div>
         )}
 
@@ -160,7 +166,11 @@ export function DashboardPage({ api }: { api: AssistantApi }) {
                   />
                   <MetricCard
                     title="Memory"
-                    value={hardware ? `${formatBytes(hardware.memory.usedBytes)} / ${formatBytes(hardware.memory.totalBytes)}` : "Unavailable"}
+                    value={
+                      hardware
+                        ? `${formatBytes(hardware.memory.usedBytes)} / ${formatBytes(hardware.memory.totalBytes)}`
+                        : "Unavailable"
+                    }
                     detail={`${formatPercent(memoryUsage)} used`}
                     usage={memoryUsage}
                   />
@@ -175,7 +185,11 @@ export function DashboardPage({ api }: { api: AssistantApi }) {
             </div>
 
             <div className="grid gap-4 lg:grid-cols-2">
-              {isLoading && !windowsStatus ? <StatusPanelSkeleton /> : <StatusPanel checks={windowsStatus?.checks ?? []} />}
+              {isLoading && !windowsStatus ? (
+                <StatusPanelSkeleton />
+              ) : (
+                <StatusPanel checks={windowsStatus?.checks ?? []} />
+              )}
               <ChecklistPanel items={checklist} />
             </div>
 
@@ -227,15 +241,9 @@ export function DashboardPage({ api }: { api: AssistantApi }) {
               animate={{ opacity: 1, x: 0 }}
             >
               <div className="text-sm font-medium text-white">About</div>
-              <p className="mt-2 text-xs text-muted-foreground">
-                Windows Setup Assistant v0.1.0
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Developer: Daniil Kuznietsov
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Local-only diagnostics. No telemetry or cloud sync.
-              </p>
+              <p className="mt-2 text-xs text-muted-foreground">Windows Setup Assistant v0.1.0</p>
+              <p className="mt-1 text-xs text-muted-foreground">Developer: Daniil Kuznietsov</p>
+              <p className="mt-1 text-xs text-muted-foreground">Local-only diagnostics. No telemetry or cloud sync.</p>
             </motion.div>
           </aside>
         </section>

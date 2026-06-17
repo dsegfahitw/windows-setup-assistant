@@ -1,0 +1,9 @@
+node_modules
+.tools
+dist
+dist-electron
+release
+.artifacts
+coverage
+package-lock.json
+*.log
